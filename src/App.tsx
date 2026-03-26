@@ -11,6 +11,8 @@ const AVATARS = {
   alex: "https://lh3.googleusercontent.com/aida-public/AB6AXuAXIeFI-jTKLsf33HLu4wce5qW--kamP2nLGcYkTmdB3AlK-Aj_YomHyb9Io_ZRxrTQcmd3Zq6eUsb63_SLTNyq5g1VZ8Bw5gGWKIsyyBoctukPrFkQmUQGcXmHernRVekfH5t_5qrAZsQIGWJEmQ0SNnmtP7kL2QIc-egH_T_XdVdKdhNb1mSRKaLX4ig2xzAMPCxgwqWNoJAmdgprJml0_hzeQWjvpnyKRoLfh6vqb1eNemUvLDOlpGunxn_7F8HjQZD9FuZ3FaUv",
   sarah: "https://lh3.googleusercontent.com/aida-public/AB6AXuAfcCKO4H53Zza2b0KiHNRp4apY08tBxLidqmrwsFSQv0uZw6PiIe5AYicg1_AyMhz49u3VGCcBaEe42Y6u9AyEAb_USDT2eNKo04TeCaawUm4J3cwOtSDBmQn_kiFUUZAZ0B1exVApZ1qro7Hw9dR5P3Qrr15f_nNm9XYsK07i4rYIBYt96LKGgjtDckzAZR1-6s-gIwHRdR3D1dr_7kamRXJa7x2LWIWEyaN5NS8j5-rjyvpG7fF0I0DqWmlX4mJPk6DcYhM1MWql",
   marcus: "https://lh3.googleusercontent.com/aida-public/AB6AXuDkM0T6zDZFaXg-erqzHubcO_tPju3W9x6FP-cehRFqQxh_QBVXXviHUUPlz2Jz8pGfHYkEAZZQ0qiltte9lcIPnKzD08WruiVlCYtFvEzuDEhe-4VssQA5Vx6tJE0ZjCpiKjjBP-OQa7bAuReSqwMP6mV2xeq_Z939KIys9RPFxxhuX0osPN60zC4I7S9VGxoJMF2XCDA16TkJPGZS-yIM0gamljXOq4YznFK5EtMjNrxRCYgAWCRsCntl4eQUtvg7R43ZBZIBiJ8R",
+  map: "https://lh3.googleusercontent.com/aida-public/AB6AXuD-cZWo6qkko5lIYbAlzjehvnI7FvmA1z2e8dQLW_oueZV4hDVReIdnPSlvWVS0hitLms7qMToQI9AvpjS_a0A4nR8egxP-gA3DgW8g56AfJZg1bs_sOcmr6l7z9u8MBthS3n4ozpGWH6ljFMohJK7wxVEFe5wWawI7UGUA526kTU1f8zIp3q-ts66cgVZd62K3T7FH12spueBSwreyem-1Z1P0MLILxRV_tje09qMBgkvvMD9eqv3BrWYa2z_8pM6v9C9pgATx9GMR",
+  taskImg: "https://lh3.googleusercontent.com/aida-public/AB6AXuB5AQokY5Si8c56Rm9XoO4Zlwero7PBWwjUxiPb3iaTgFaa1tEcvzaXUv6EEmhsVg7QjCXcEDYfFn9XOic0kgR71ZEDHPTzL3dNzbDkrZYHtjznRkvFAlCRkK2D1-KtxuO30tdZiTUfnB9wkvVrobBpxc9qTcxMeXXWNXegiP1K0JPAkXN4h0YjOsVhPzbNpOkAlhKC5lPs7fMytTnjYS8PhpQVcxu2gp2-SsCXn_b68smU4cc6uxZ-Or5g5FoZKH4alathUZA1qVIu"
 };
 
 // --- Sub-Components ---
@@ -549,7 +551,9 @@ const TaskExecution = () => (
           <div className="flex-1">
             <p className="text-sm font-medium text-slate-900 line-through">Step 1: Prep surface and debris removal</p>
           </div>
-          <div className="w-8 h-8 rounded-md overflow-hidden bg-slate-200"></div>
+          <div className="w-8 h-8 rounded-md overflow-hidden bg-slate-200">
+            <img src={AVATARS.taskImg} alt="Task" className="w-full h-full object-cover" />
+          </div>
         </div>
       </div>
     </section>
@@ -567,6 +571,133 @@ const TaskExecution = () => (
   </div>
 );
 
+const ShiftDetails = () => (
+  <div className="pt-6 px-4 space-y-6 max-w-2xl mx-auto">
+    <section className="space-y-4">
+      <div className="flex items-start justify-between">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="px-3 py-1 bg-fuchsia-100 text-fuchsia-700 font-semibold text-xs rounded-full uppercase tracking-wider">High Demand</span>
+            <span className="px-3 py-1 bg-indigo-100 text-indigo-700 font-semibold text-xs rounded-full uppercase tracking-wider">Urgent</span>
+          </div>
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight font-headline">Lead Logistics Coordinator</h2>
+          <p className="text-slate-500 font-medium">Northwest Distribution Center • Warehouse A</p>
+        </div>
+        <div className="text-right">
+          <div className="text-2xl font-extrabold text-indigo-600">$42.50</div>
+          <div className="text-xs font-bold text-slate-500 tracking-widest uppercase">Per Hour</div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="bg-white p-4 rounded-xl flex items-center gap-4 shadow-sm">
+          <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+            <CalendarDays className="w-5 h-5" />
+          </div>
+          <div>
+            <p className="text-[10px] uppercase tracking-widest font-bold text-slate-500">Date</p>
+            <p className="text-sm font-bold text-slate-900">Oct 24, 2023</p>
+          </div>
+        </div>
+        <div className="bg-white p-4 rounded-xl flex items-center gap-4 shadow-sm">
+          <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+            <Clock className="w-5 h-5" />
+          </div>
+          <div>
+            <p className="text-[10px] uppercase tracking-widest font-bold text-slate-500">Time</p>
+            <p className="text-sm font-bold text-slate-900">08:00 - 17:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="bg-white rounded-2xl overflow-hidden shadow-sm">
+      <div className="h-40 w-full relative">
+        <img src={AVATARS.map} alt="Map" className="w-full h-full object-cover grayscale opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+          <div className="bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-lg shadow-sm border border-white/20">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+              <MapPin className="w-4 h-4 text-indigo-600" />
+              1420 Industrial Way, Seattle, WA
+            </div>
+          </div>
+          <button className="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-indigo-600/20 active:scale-95 transition-transform">
+            Navigate
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section className="space-y-6">
+      <div className="space-y-3">
+        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Required Skills</h3>
+        <div className="flex flex-wrap gap-2">
+          <div className="px-4 py-2 bg-slate-100 rounded-xl text-xs font-bold text-slate-700">Forklift Certified</div>
+          <div className="px-4 py-2 bg-slate-100 rounded-xl text-xs font-bold text-slate-700">WMS Expert</div>
+          <div className="px-4 py-2 bg-slate-100 rounded-xl text-xs font-bold text-slate-700">Safety Leadership</div>
+          <div className="px-4 py-2 bg-fuchsia-50 border border-fuchsia-100 rounded-xl text-xs font-bold text-fuchsia-600 flex items-center gap-1">
+            <Zap className="w-3 h-3" />
+            AI Recommended
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Work Description</h3>
+        <div className="bg-white p-5 rounded-2xl shadow-sm">
+          <p className="text-sm text-slate-900 leading-relaxed font-medium">
+            Oversee the morning intake of dry goods and coordinate with the outbound freight team. This shift requires high attention to detail and the ability to manage a team of four floor staff. 
+          </p>
+        </div>
+      </div>
+
+      <div className="bg-indigo-50/50 p-5 rounded-2xl border-l-4 border-indigo-600 space-y-2">
+        <div className="flex items-center gap-2 text-indigo-600">
+          <FileText className="w-5 h-5" />
+          <h3 className="text-sm font-bold uppercase tracking-widest">Manager's Note</h3>
+        </div>
+        <p className="text-sm italic text-slate-700">
+          "Please arrive 15 minutes early for the safety briefing in Conference Room B. High-vis vest is required."
+        </p>
+        <div className="flex items-center gap-2 pt-2">
+          <div className="w-6 h-6 rounded-full overflow-hidden bg-slate-200">
+            <img src={AVATARS.sarah} alt="Sarah" className="w-full h-full object-cover" />
+          </div>
+          <span className="text-[10px] font-bold text-slate-500">Sarah Jenkins • Warehouse Director</span>
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Interest Pool</h3>
+        <div className="bg-white p-4 rounded-2xl flex items-center justify-between shadow-sm">
+          <div className="flex -space-x-3">
+            <img src={AVATARS.alex} alt="User" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+            <img src={AVATARS.sarah} alt="User" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+            <img src={AVATARS.marcus} alt="User" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+            <div className="w-10 h-10 rounded-full border-2 border-white bg-indigo-100 flex items-center justify-center text-[10px] font-bold text-indigo-700">
+              +12
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="text-sm font-bold text-slate-900">15 Expressed Interest</p>
+            <p className="text-[10px] text-slate-500 font-medium">Bidding closes in 4h 22m</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div className="pt-6 pb-8 flex gap-4">
+      <button className="w-14 h-14 flex items-center justify-center bg-white text-slate-900 rounded-2xl active:scale-95 transition-transform shadow-sm">
+        <Info className="w-6 h-6" />
+      </button>
+      <button className="flex-1 h-14 bg-gradient-to-br from-indigo-600 to-indigo-400 text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/30 active:scale-95 transition-transform">
+        Place Bid
+      </button>
+    </div>
+  </div>
+);
+
 // --- Main App Component ---
 
 export default function App() {
@@ -577,6 +708,7 @@ export default function App() {
     { id: 'planner', icon: <CalendarDays className="w-5 h-5" />, label: 'Planner' },
     { id: 'home', icon: <Users className="w-5 h-5" />, label: 'Employee' },
     { id: 'marketplace', icon: <Search className="w-5 h-5" />, label: 'Marketplace' },
+    { id: 'shiftdetails', icon: <FileText className="w-5 h-5" />, label: 'Shift Details' },
     { id: 'tasks', icon: <CheckSquare className="w-5 h-5" />, label: 'Tasks' },
   ];
 
@@ -637,6 +769,7 @@ export default function App() {
           {view === 'planner' && <Planner />}
           {view === 'home' && <EmployeeHome />}
           {view === 'marketplace' && <Marketplace />}
+          {view === 'shiftdetails' && <ShiftDetails />}
           {view === 'tasks' && <TaskExecution />}
         </main>
       </div>
